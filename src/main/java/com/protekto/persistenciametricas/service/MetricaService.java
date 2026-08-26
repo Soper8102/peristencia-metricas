@@ -5,9 +5,11 @@ import com.protekto.persistenciametricas.entity.RegistroMetrica;
 import com.protekto.persistenciametricas.repository.EquipoRepository;
 import com.protekto.persistenciametricas.repository.RegistroMetricaRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Service
 public class MetricaService {
@@ -42,4 +44,21 @@ public class MetricaService {
         metricaNueva.setFechaRegistro(LocalDateTime.now());
         metricaRepository.save(metricaNueva);
     }
+
+    // --- Métodos de lectura para el Dashboard ---
+
+    /** Retorna la lista completa de equipos registrados. */
+    public List<Equipo> obtenerTodosLosEquipos() {
+        return equipoRepository.findAll();
+    }
+
+    /**
+     * Retorna las últimas {@code limite} métricas de un equipo,
+     * ordenadas de más reciente a más antigua.
+     */
+    public List<RegistroMetrica> obtenerUltimasMetricas(Integer idEquipo, int limite) {
+        return metricaRepository.findByEquipo_IdEquipoOrderByFechaRegistroDesc(
+                idEquipo, PageRequest.of(0, limite));
+    }
 }
+

@@ -1,55 +1,51 @@
 package com.protekto.persistenciametricas.entity;
 
 import jakarta.persistence.*;
-import lombok.Data;
-import java.time.LocalDateTime;
+import lombok.Data; // Asumiendo que usas Lombok para los Getters y Setters
 
-@Data
+@Data // Si no usas Lombok, recuerda generar los getters y setters manualmente
 @Entity
-@Table(name = "Equipo")
+@Table(name = "equipo")
 public class Equipo {
 
-    // Ahora el ID numérico es la verdadera Llave Primaria
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "Id_Equipo")
+    @Column(name = "id_equipo")
     private Integer idEquipo;
 
-    @Column(name = "MacPrincipal", length = 17, nullable = false)
+    @Column(name = "mac_principal", length = 17)
     private String macPrincipal;
 
-    @Column(name = "NombreHost", length = 100, nullable = false)
+    @Column(name = "nombre_host", length = 100)
     private String nombreHost;
 
-    @Column(name = "UsuarioActual", length = 100)
-    private String usuarioActual;
-
-    @Column(name = "IPActual", length = 15)
+    @Column(name = "ipactual", length = 15)
     private String ipActual;
 
-    @Column(name = "InternetConectado")
+    @Column(name = "internet_conectado")
     private Boolean internetConectado;
 
-    @Column(name = "Motherboard", length = 150)
+    @Column(name = "motherboard", length = 150)
     private String motherboard;
 
-    // Ajustado a "CPU" según tu tabla
-    @Column(name = "CPU", length = 150)
+    @Column(name = "cpu", length = 150)
     private String cpu;
 
-    @Column(name = "GPU", length = 150)
+    @Column(name = "gpu", length = 150)
     private String gpu;
 
-    @Column(name = "RAMTotalGB")
+    @Column(name = "ramtotalgb")
     private Double ramTotalGB;
 
-    @Column(name = "SistemaOperativo", length = 100)
+    @Column(name = "usuario_actual", length = 100)
+    private String usuarioActual;
+
+    @Column(name = "sistema_operativo", length = 100)
     private String sistemaOperativo;
 
-    @Column(name = "VersionSistema", length = 100)
+    @Column(name = "version_sistema", length = 100)
     private String versionSistema;
 
-    // Mapeado exactamente como está escrito en tu SQL Server
-    @Column(name = "UlitmaActualizacion")
-    private LocalDateTime ultimaActualizacion;
+    @Column(name = "ultima_actualizacion")
+    private java.time.LocalDateTime ultimaActualizacion;
 }
